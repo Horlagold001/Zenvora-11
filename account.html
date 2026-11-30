@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142D4E">
+  <title>My Account | Zenvora</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] { display: none !important; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .account-page {
+      min-height: 100vh;
+      padding: 20px 14px;
+      background: #f3f6fb;
+      color: #142d4e;
+    }
+
+    .account-card {
+      max-width: 620px;
+      margin: auto;
+      padding: 24px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px #142d4e12;
+    }
+
+    .account-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    h1 { margin-bottom: 6px; }
+    h2 { margin-bottom: 6px; }
+
+    .muted {
+      color: #607086;
+      line-height: 1.5;
+    }
+
+    .profile-overview {
+      margin: 24px 0;
+      padding: 20px;
+      border: 1px solid #dce4ee;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-avatar {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #dce6f2;
+      border: 2px solid #c5d3e3;
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-username {
+      color: #52657d;
+      margin-top: 5px;
+    }
+
+    .profile-detail {
+      margin-top: 18px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-detail strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .account-card label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 6px;
+    }
+
+    .account-card input,
+    .account-card textarea,
+    .account-card select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd5e2;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    .account-card textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .account-card input[type="checkbox"] {
+      width: auto;
+    }
+
+    .account-card button {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #142d4e;
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .account-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    #cancelProfile {
+      background: #e5ebf3;
+      color: #142d4e;
+    }
+
+    #avatarPreview {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin-top: 12px;
+    }
+
+    .account-card hr {
+      border: 0;
+      border-top: 1px solid #dce4ee;
+      margin: 28px 0;
+    }
+
+    .account-card a { color: #142d4e; }
+
+    #accountStatus,
+    #businessStatusMessage,
+    #communityStatusMessage {
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+    
+    .business-icon {
+  display: grid;
+  place-items: center;
+  color: #142d4e;
+  font-size: 26px;
+  font-weight: 700;
+  border-radius: 16px;
+}
+
+#cancelBusiness,
+#cancelCommunity {
+  background: #e5ebf3;
+  color: #142d4e;
+}
+  </style>
+</head>
+
+<body>
+  <main class="account-page">
+    <div class="account-card">
+
+      <div class="account-links">
+        <a href="index.html">← Home</a>
+        <strong>ZENVORA</strong>
+      </div>
+
+      <h1>My Account</h1>
+      <p class="muted">Manage your Zenvora profile and activities.</p>
+
+      <p id="accountLoading">Loading your account...</p>
+
+      <section id="accountContent" hidden>
+
+        <!-- PROFILE OVERVIEW -->
+        <div class="profile-overview" id="profileOverview">
+          <div class="profile-top">
+            <img
+              id="overviewAvatar"
+              class="profile-avatar"
+              alt="Profile picture"
+              hidden
+            >
+
+            <div>
+              <div id="overviewName" class="profile-name"></div>
+              <div id="overviewUsername" class="profile-username"></div>
+            </div>
+          </div>
+
+          <div class="profile-detail">
+            <strong>Email</strong>
+            <span id="accountEmail"></span>
+          </div>
+
+          <div class="profile-detail">
+            <strong>About</strong>
+            <span id="overviewBio">No bio added yet.</span>
+          </div>
+
+          <div class="profile-detail">
+            <strong>People discovery</strong>
+            <span id="overviewVisibility">Not visible</span>
+          </div>
+
+          <button id="editAccount" type="button">
+            Edit account
+          </button>
+        </div>
+
+        <!-- PROFILE EDITOR -->
+        <form id="profileForm" hidden>
+          <h2>Edit profile</h2>
+
+          <label for="displayName">Display name</label>
+          <input
+            id="displayName"
+            type="text"
+            maxlength="80"
+            autocomplete="name"
+            required
+          >
+
+          <label for="username">Username</label>
+          <input
+            id="username"
+            type="text"
+            minlength="3"
+            maxlength="20"
+            pattern="[A-Za-z0-9_]{3,20}"
+            autocomplete="username"
+            required
+          >
+
+          <label for="bio">Bio</label>
+          <textarea
+            id="bio"
+            maxlength="500"
+            placeholder="Tell the Zenvora community about yourself"
+          ></textarea>
+
+          <label for="profilePicture">Profile picture</label>
+          <input
+            id="profilePicture"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+          >
+
+          <img
+            id="avatarPreview"
+            alt="Profile picture preview"
+            hidden
+          >
+
+          <button id="saveProfile" type="submit">
+            Save changes
+          </button>
+
+          <button id="cancelProfile" type="button">
+            Cancel
+          </button>
+        </form>
+
+        <p id="accountStatus" role="status" aria-live="polite"></p>
+
+        <p>
+          <a href="my-opportunities.html">My Opportunities</a>
+        </p>
+
+        <hr>
+
+      <!-- BUSINESS -->
+<h2>My Business</h2>
+<p class="muted">Manage your business profile on Zenvora.</p>
+
+<div id="businessOverview" class="profile-overview" hidden>
+  <div class="profile-top">
+    <div class="profile-avatar business-icon">B</div>
+    <div>
+      <div id="businessOverviewName" class="profile-name"></div>
+      <div id="businessOverviewCategory" class="profile-username"></div>
+    </div>
+  </div>
+
+  <div class="profile-detail">
+    <strong>Location</strong>
+    <span id="businessOverviewLocation"></span>
+  </div>
+
+  <div class="profile-detail">
+    <strong>About the business</strong>
+    <span id="businessOverviewDescription"></span>
+  </div>
+
+  <div class="profile-detail">
+    <strong>Visibility</strong>
+    <span id="businessOverviewVisibility"></span>
+  </div>
+
+  <button id="editBusiness" type="button">Edit business</button>
+</div>
+
+<button id="createBusiness" type="button" hidden>
+  Create business
+</button>
+
+<form id="businessForm" hidden>
+  <label for="businessName">Business name</label>
+  <input id="businessName" type="text" required>
+
+  <label for="businessCategory">Category</label>
+  <input id="businessCategory" type="text">
+
+  <label for="businessDescription">Description</label>
+  <textarea id="businessDescription"></textarea>
+
+  <label for="businessLocation">Location</label>
+  <input id="businessLocation" type="text">
+
+  <label for="businessStatus">Visibility</label>
+  <select id="businessStatus">
+    <option value="draft">Draft</option>
+    <option value="published">Published</option>
+  </select>
+
+  <button id="saveBusiness" type="submit">Save business</button>
+  <button id="cancelBusiness" type="button">Cancel</button>
+</form>
+
+<p id="businessStatusMessage" role="status" aria-live="polite"></p>
+
+<hr>
+
+<!-- COMMUNITY -->
+<h2>My Community</h2>
+<p class="muted">Manage your community on Zenvora.</p>
+
+<div id="communityOverview" class="profile-overview" hidden>
+  <div class="profile-top">
+    <div class="profile-avatar business-icon">C</div>
+    <div>
+      <div id="communityOverviewName" class="profile-name"></div>
+      <div id="communityOverviewCategory" class="profile-username"></div>
+    </div>
+  </div>
+
+  <div class="profile-detail">
+    <strong>Location</strong>
+    <span id="communityOverviewLocation"></span>
+  </div>
+
+  <div class="profile-detail">
+    <strong>About the community</strong>
+    <span id="communityOverviewDescription"></span>
+  </div>
+
+  <div class="profile-detail">
+    <strong>Visibility</strong>
+    <span id="communityOverviewVisibility"></span>
+  </div>
+
+  <button id="editCommunity" type="button">Edit community</button>
+</div>
+
+<button id="createCommunity" type="button" hidden>
+  Create community
+</button>
+
+<form id="communityForm" hidden>
+  <label for="communityName">Community name</label>
+  <input id="communityName" type="text" required>
+
+  <label for="communityCategory">Category</label>
+  <input id="communityCategory" type="text">
+
+  <label for="communityDescription">Description</label>
+  <textarea id="communityDescription"></textarea>
+
+  <label for="communityLocation">Location</label>
+  <input id="communityLocation" type="text">
+
+  <label for="communityStatus">Visibility</label>
+  <select id="communityStatus">
+    <option value="draft">Draft</option>
+    <option value="published">Published</option>
+  </select>
+
+  <button id="saveCommunity" type="submit">Save community</button>
+  <button id="cancelCommunity" type="button">Cancel</button>
+</form>
+
+<p id="communityStatusMessage" role="status" aria-live="polite"></p>
+
+<button id="accountSignOut" type="button">Sign out</button>
+
+      </section>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="account.js"></script>
+  
+
+</body>
+</html>    

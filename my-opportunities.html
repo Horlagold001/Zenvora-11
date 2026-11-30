@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <title>My Opportunities — Zenvora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">Z</span>
+      <span>ZENVORA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="explore.html">Explore</a>
+      <a href="account.html">My Account</a>
+    </nav>
+  </header>
+
+  <main class="explore-page">
+    <section class="explore-heading">
+
+  <a href="account.html" class="back-link">
+    ← Back to My Account
+  </a>
+
+  <span class="eyebrow">YOUR DASHBOARD</span>
+      <h1>My <span>Opportunities.</span></h1>
+      <p>Manage your saved and published opportunities.</p>
+      <a href="index.html#post-opportunity"
+         class="btn btn-primary">Post an opportunity</a>
+    </section>
+
+    <section class="public-section">
+      <p id="manageStatus" role="status" aria-live="polite">
+        Checking your account...
+      </p>
+      <div id="myOpportunityList" class="opportunity-grid"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="my-opportunities.js"></script>
+</body>
+</html>

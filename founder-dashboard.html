@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <title>Founder Dashboard | Zenvora</title>
+  <link rel="stylesheet" href="founder.css">
+</head>
+
+<body class="auth-checking">
+
+  <div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+      <a href="index.html" class="dashboard-logo">
+        ZENVORA<span>.</span>
+        <small>FOUNDER CONSOLE</small>
+      </a>
+
+      <div class="sidebar-label">MAIN MENU</div>
+
+      <nav class="sidebar-nav">
+        <button class="side-link active" data-section="overview">
+          <span>▦</span> Overview
+        </button>
+        <button class="side-link" data-section="users">
+          <span>♙</span> User Management
+        </button>
+        <button class="side-link" data-section="profiles">
+          <span>▣</span> Profiles
+        </button>
+        <button class="side-link" data-section="content">
+          <span>▤</span> Content Moderation
+        </button>
+        <button class="side-link" data-section="communities">
+          <span>◇</span> Communities
+        </button>
+        <button class="side-link" data-section="opportunities">
+          <span>↗</span> Opportunities
+        </button>
+      </nav>
+
+      <div class="sidebar-label">BUSINESS</div>
+
+      <nav class="sidebar-nav">
+        <button class="side-link" data-section="subscriptions">
+          <span>♧</span> Subscriptions
+        </button>
+        <button class="side-link" data-section="payments">
+          <span>₦</span> Payment Records
+        </button>
+        <button class="side-link" data-section="announcements">
+          <span>▱</span> Announcements
+        </button>
+      </nav>
+
+      <div class="sidebar-label">SYSTEM</div>
+
+      <nav class="sidebar-nav">
+        <button class="side-link" data-section="settings">
+          <span>⚙</span> Platform Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="founder-profile">
+          <div class="founder-avatar">F</div>
+          <div>
+            <strong>Founder Account</strong>
+            <small>Private administration</small>
+          </div>
+        </div>
+        <a href="index.html" class="back-home">← Back to website</a>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+
+      <header class="dashboard-header">
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Toggle navigation">☰</button>
+
+        <div class="header-title">
+          <span>ZENVORA / ADMINISTRATION</span>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+
+        <div class="header-right">
+          <span class="admin-status">
+            <i></i> Founder workspace
+          </span>
+        </div>
+
+        <button id="founderLogout" type="button">
+          Sign Out
+        </button>
+      </header>
+
+      <main class="dashboard-content">
+
+        <!-- OVERVIEW -->
+        <section class="dashboard-section active" id="section-overview">
+
+          <div class="welcome-panel">
+            <div>
+              <span class="welcome-label">FOUNDER CONTROL CENTER</span>
+              <h2>Platform overview</h2>
+              <p>
+                Monitor and manage the different areas of the
+                Zenvora platform from one workspace.
+              </p>
+            </div>
+            <div class="welcome-symbol">Z.</div>
+          </div>
+
+          <div class="overview-grid">
+
+            <article class="overview-card">
+              <span>Total users</span>
+              <strong id="totalUsersStat">—</strong>
+              <small id="totalUsersStatus">Loading...</small>
+            </article>
+
+            <article class="overview-card">
+              <span>Total profiles</span>
+              <strong id="totalProfilesStat">—</strong>
+              <small id="totalProfilesStatus">Loading...</small>
+            </article>
+
+            <article class="overview-card">
+              <span>Published posts</span>
+              <strong id="publishedPostsStat">—</strong>
+              <small id="publishedPostsStatus">Loading...</small>
+            </article>
+
+            <article class="overview-card">
+              <span>Active subscriptions</span>
+              <strong id="activeSubscriptionsStat">—</strong>
+              <small id="activeSubscriptionsStatus">Loading...</small>
+            </article>
+
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Platform activity</h3>
+                <p>Recent platform events will appear here.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-empty">
+              <div class="empty-symbol">◷</div>
+              <h3>No activity data yet</h3>
+              <p>
+                Activity records will appear after the
+                backend is connected.
+              </p>
+            </div>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Management shortcuts</h3>
+                <p>Navigate to an administration section.</p>
+              </div>
+            </div>
+
+            <div class="shortcut-grid">
+              <button data-open-section="users">
+                <span>♙</span>
+                <strong>Manage users</strong>
+                <small>Account administration</small>
+              </button>
+
+              <button data-open-section="content">
+                <span>▤</span>
+                <strong>Review content</strong>
+                <small>Reports and moderation</small>
+              </button>
+
+              <button data-open-section="subscriptions">
+                <span>♧</span>
+                <strong>Subscriptions</strong>
+                <small>Plans and subscribers</small>
+              </button>
+
+              <button data-open-section="payments">
+                <span>₦</span>
+                <strong>Payment records</strong>
+                <small>Transaction monitoring</small>
+              </button>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- USER MANAGEMENT -->
+        <section class="dashboard-section" id="section-users">
+          <div class="section-intro">
+            <h2>User Management</h2>
+            <p>Review registered Zenvora accounts.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Registered users</h3>
+                <p id="userCount">Loading accounts...</p>
+              </div>
+            </div>
+
+            <input
+              type="search"
+              id="userSearch"
+              placeholder="Search by email or status"
+              aria-label="Search users"
+            >
+
+            <div id="userRecords">
+              Loading user records...
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE MANAGEMENT -->
+        <section class="dashboard-section" id="section-profiles">
+          <div class="section-intro">
+            <h2>Profile Management</h2>
+            <p>Review individual profiles.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="panel-heading">
+              <div>
+                <h3>Registered profiles</h3>
+                <p id="profileCount">Loading profiles...</p>
+              </div>
+            </div>
+
+            <div id="profileRecords">Loading profile records...</div>
+          </div>
+        </section>
+
+        <!-- CONTENT MODERATION -->
+        <section class="dashboard-section" id="section-content">
+          <div class="section-intro">
+            <h2>Content Moderation</h2>
+            <p>Review reports and enforce Zenvora's content policies.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">▤</div>
+              <h3>No moderation records loaded</h3>
+              <p>Reported posts and moderation tools will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- COMMUNITIES -->
+        <section class="dashboard-section" id="section-communities">
+          <div class="section-intro">
+            <h2>Community Management</h2>
+            <p>Oversee public and private communities.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">◇</div>
+              <h3>No community records loaded</h3>
+              <p>Community records will appear after backend integration.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- OPPORTUNITIES -->
+        <section class="dashboard-section" id="section-opportunities">
+          <div class="section-intro">
+            <h2>Opportunity Management</h2>
+            <p>Monitor opportunities published across Zenvora.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">↗</div>
+              <h3>No opportunity records loaded</h3>
+              <p>Opportunity listings and reports will appear here.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUBSCRIPTIONS -->
+        <section class="dashboard-section" id="section-subscriptions">
+          <div class="section-intro">
+            <h2>Subscription Management</h2>
+            <p>Manage monthly plans and subscriber records.</p>
+          </div>
+
+          <div class="subscription-summary">
+            <article class="overview-card">
+              <span>Free plan</span>
+              <strong>₦0</strong>
+              <small>Free access</small>
+            </article>
+
+            <article class="overview-card">
+              <span>Paid plan</span>
+              <strong>₦5,000</strong>
+              <small>Monthly</small>
+            </article>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">♧</div>
+              <h3>Subscriber records not connected</h3>
+              <p>
+                Actual subscription records will appear after
+                backend integration.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAYMENT RECORDS -->
+        <section class="dashboard-section" id="section-payments">
+          <div class="section-intro">
+            <h2>Payment Records</h2>
+            <p>Monitor verified subscription payments and transactions.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">₦</div>
+              <h3>No payment records loaded</h3>
+              <p>
+                Verified payment records will appear after
+                payment integration.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANNOUNCEMENTS -->
+        <section class="dashboard-section" id="section-announcements">
+          <div class="section-intro">
+            <h2>Platform Announcements</h2>
+            <p>Prepare official updates for the Zenvora community.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">▱</div>
+              <h3>Announcement publishing not connected</h3>
+              <p>
+                Publishing controls will be added when the backend is ready.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="dashboard-section" id="section-settings">
+          <div class="section-intro">
+            <h2>Platform Settings</h2>
+            <p>Manage platform-wide configuration.</p>
+          </div>
+
+          <div class="dashboard-panel">
+            <div class="dashboard-empty">
+              <div class="empty-symbol">⚙</div>
+              <h3>Platform settings are not connected</h3>
+              <p>
+                Secure configuration controls will be implemented
+                during backend development.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="dashboard-footer">
+          Zenvora Founder Console <span>•</span> Frontend preview
+        </footer>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="founder-auth.js"></script>
+  <script src="founder.js"></script>
+
+</body>
+</html>

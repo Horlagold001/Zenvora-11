@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <title>Member Profile | Zenvora</title>
+  <link rel="stylesheet" href="member.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">ZENVORA</a>
+    <a class="back-link" href="explore.html">
+      ← Explore
+    </a>
+  </header>
+
+  <main class="container">
+    <div id="profileStatus" role="status">
+      Loading member profile...
+    </div>
+
+    <article id="memberCard" class="member-card" hidden>
+      <div class="profile-banner"></div>
+
+      <div class="profile-content">
+        <div id="memberAvatar" class="avatar">?</div>
+
+        <h1 id="memberName"></h1>
+        <p id="memberUsername" class="username"></p>
+
+        <section class="about">
+          <h2>About</h2>
+          <p id="memberBio"></p>
+        </section>
+
+        <a class="explore-button" href="explore.html">
+          Back to Explore
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="member.js"></script>
+</body>
+</html>

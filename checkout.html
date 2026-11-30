@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142D4E">
+  <title>Zenvora Paid Checkout</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      font-family: Arial, sans-serif;
+      color: #142d4e;
+    }
+
+    .checkout {
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .checkout-card {
+      background: white;
+      border: 1px solid #dce4ed;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+
+    .checkout-price {
+      font-size: 32px;
+      font-weight: bold;
+      margin: 16px 0;
+    }
+
+    .registration-policy {
+      background: #f3f6fa;
+      border: 1px solid #dce4ed;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 20px 0 8px;
+    }
+
+    .policy-checkbox {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      cursor: pointer;
+    }
+
+    .policy-checkbox input {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      accent-color: #142d4e;
+    }
+
+    .policy-checkbox a {
+      color: #142d4e;
+      font-weight: bold;
+    }
+
+    .field-error {
+      display: block;
+      color: #b42318;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 8px 0;
+    }
+
+    .field-error:empty {
+      display: none;
+    }
+
+    .checkout button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 8px;
+      background: #142d4e;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .checkout button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    #checkoutStatus {
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="checkout">
+    <a href="pricing.html">← Back to pricing</a>
+
+    <div class="checkout-card">
+      <h1>Zenvora Paid</h1>
+      <p>Monthly subscription</p>
+
+      <div class="checkout-price">₦5,000</div>
+
+      <ul>
+        <li>Unlimited published opportunities</li>
+        <li>Unlimited community joins</li>
+        <li>Unlimited messaging</li>
+        <li>Advanced business tools</li>
+      </ul>
+
+      <div class="registration-policy">
+        <label class="policy-checkbox">
+          <input
+            type="checkbox"
+            id="agreeSubscription"
+            required
+          >
+          <span>
+            I agree to the
+            <a href="subscription-policy.html"
+               target="_blank"
+               rel="noopener">Subscription Policy</a>
+            and acknowledge the
+            <a href="terms.html"
+               target="_blank"
+               rel="noopener">Terms of Service</a>.
+          </span>
+        </label>
+      </div>
+
+      <small
+        id="subscriptionPolicyError"
+        class="field-error"
+        role="alert"
+      ></small>
+
+      <button id="payButton" disabled>
+        Continue to secure payment
+      </button>
+
+      <p
+        id="checkoutStatus"
+        role="status"
+        aria-live="polite"
+      >
+        Checking your account...
+      </p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const client = window.supabaseClient;
+      const payButton = document.getElementById("payButton");
+      const status = document.getElementById("checkoutStatus");
+      const agreement = document.getElementById("agreeSubscription");
+      const policyError = document.getElementById("subscriptionPolicyError");
+
+      if (!client || !payButton || !status || !agreement || !policyError) {
+        console.error("Checkout setup is incomplete.");
+        return;
+      }
+
+      try {
+        const {
+          data: { session },
+          error
+        } = await client.auth.getSession();
+
+        if (error || !session) {
+          status.textContent = "Please sign in to continue.";
+          return;
+        }
+
+        status.textContent = "Ready for Paystack test payment.";
+        payButton.disabled = false;
+
+      } catch (error) {
+        console.error("Session error:", error);
+        status.textContent = "Unable to check your account.";
+        return;
+      }
+
+      agreement.addEventListener("change", () => {
+        if (agreement.checked) {
+          policyError.textContent = "";
+        }
+      });
+
+      payButton.addEventListener("click", async () => {
+        if (!agreement.checked) {
+          policyError.textContent =
+            "Please agree to the Subscription Policy and acknowledge the Terms of Service before continuing.";
+
+          agreement.focus();
+          return;
+        }
+
+        policyError.textContent = "";
+        payButton.disabled = true;
+        agreement.disabled = true;
+        status.textContent = "Initializing payment...";
+
+        try {
+          const { data, error } =
+            await client.functions.invoke("initialize-payment");
+
+          if (error) throw error;
+
+          if (!data?.authorization_url || !data?.reference) {
+            throw new Error("Payment initialization failed.");
+          }
+
+          const paymentUrl = new URL(data.authorization_url);
+
+          if (
+            paymentUrl.protocol !== "https:" ||
+            paymentUrl.hostname !== "checkout.paystack.com"
+          ) {
+            throw new Error("Invalid payment URL.");
+          }
+
+          sessionStorage.setItem(
+            "zenvora_payment_reference",
+            data.reference
+          );
+
+          status.textContent = "Redirecting to Paystack...";
+          window.location.href = paymentUrl.href;
+
+        } catch (error) {
+          console.error("Checkout error:", error);
+
+          status.textContent =
+            "Unable to start payment. Please try again.";
+
+          agreement.disabled = false;
+          payButton.disabled = false;
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

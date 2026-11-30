@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142D4E">
+  <title>Zenvora Payment Verification</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      background: #f3f6fa;
+      color: #142d4e;
+      font-family: Arial, sans-serif;
+    }
+
+    .return-page {
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 24px;
+    }
+
+    .return-card {
+      background: #fff;
+      border: 1px solid #dce4ed;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .return-card h1 {
+      margin-top: 0;
+      font-size: 24px;
+    }
+
+    #paymentStatus {
+      line-height: 1.6;
+      margin: 16px 0;
+    }
+
+    .reference {
+      font-size: 13px;
+      overflow-wrap: anywhere;
+      color: #52657a;
+    }
+
+    .return-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 18px;
+      background: #142d4e;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+
+    .secondary {
+      background: #e8eef5;
+      color: #142d4e;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="return-page">
+    <section class="return-card">
+      <h1>Payment verification</h1>
+
+      <p id="paymentStatus" role="status" aria-live="polite">
+        Checking your payment...
+      </p>
+
+      <p id="referenceDisplay" class="reference"></p>
+
+      <a href="pricing.html" class="return-link secondary">
+        Back to pricing
+      </a>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const client = window.supabaseClient;
+      const status = document.getElementById("paymentStatus");
+      const referenceDisplay =
+        document.getElementById("referenceDisplay");
+
+      if (!client) {
+        status.textContent = "Unable to connect to Zenvora.";
+        return;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const reference =
+        params.get("reference") || params.get("trxref");
+
+      if (!reference) {
+        status.textContent =
+          "No payment reference was provided. Verification cannot continue.";
+        return;
+      }
+
+      referenceDisplay.textContent = "Reference: " + reference;
+
+      try {
+        const savedReference =
+          sessionStorage.getItem("zenvora_payment_reference");
+
+        if (savedReference && savedReference !== reference) {
+          status.textContent =
+            "This reference does not match the payment started in this session.";
+          return;
+        }
+
+        const { data: { session }, error: sessionError } =
+          await client.auth.getSession();
+
+        if (sessionError || !session) {
+          status.textContent =
+            "Please sign in to your Zenvora account to verify this payment.";
+          return;
+        }
+
+        const { data, error } =
+          await client.functions.invoke("verify-payment", {
+            body: { reference }
+          });
+
+        if (error) throw error;
+
+        const verified =
+          data?.success === true ||
+          data?.verified === true ||
+          data?.activated === true;
+
+        if (!verified) {
+          status.textContent =
+            "Payment could not be confirmed. Your subscription has not been confirmed as active.";
+          return;
+        }
+
+        status.textContent =
+          "Payment verified. Your subscription verification was successful.";
+
+        sessionStorage.removeItem("zenvora_payment_reference");
+
+      } catch (error) {
+        console.error("Payment verification error:", error);
+        status.textContent =
+          "Unable to verify your payment. Please try again later.";
+      }
+    });
+  </script>
+
+</body>
+</html>

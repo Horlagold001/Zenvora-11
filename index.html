@@ -1,0 +1,572 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <meta name="description" content="Zenvora connects people, businesses and organisations with ideas, communities and opportunities.">
+
+  <title>Zenvora — Where Possibilities Become Opportunities</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+    <div id="zenvoraSplash" class="zenvora-splash">
+  <div class="splash-brand">
+    <div class="splash-logo">Z</div>
+    <h1>Zenvora</h1>
+    <p>Where possibilities become opportunities</p>
+  </div>
+</div>
+
+<header class="navbar">
+
+  <a href="index.html" class="brand">
+    <span class="brand-mark">Z</span>
+    <span>ZENVORA</span>
+  </a>
+
+  <button
+    type="button"
+    class="menu-toggle"
+    id="menuToggle"
+    aria-label="Toggle navigation"
+    aria-expanded="false"
+    aria-controls="navLinks"
+  >
+    ☰
+  </button>
+
+  <nav class="nav-links" id="navLinks">
+
+    <!-- Main navigation -->
+    <a href="index.html" class="active">Home</a>
+    <a href="explore.html">Explore</a>
+
+    <a
+      href="#post-opportunity"
+      class="member-only"
+      hidden
+    >
+      Post Opportunity
+    </a>
+
+    <a href="#about">About</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="messages.html">Messages</a>
+
+    <!-- Guest navigation -->
+    <a href="login.html" class="guest-only">
+      Sign in
+    </a>
+
+    <a href="register.html" class="btn btn-primary guest-only">
+      Get started
+    </a>
+
+    <!-- Signed-in account navigation -->
+    <span class="member-only signed-in-label" hidden>
+      Signed in as
+    </span>
+
+    <a
+      href="account.html"
+      class="member-only member-name account-nav-link"
+      hidden
+    >
+      My Account
+    </a>
+
+    <!-- Founder-only navigation -->
+    <a
+      href="founder-dashboard.html"
+      id="founderDashboardLink"
+      class="member-only founder-dashboard-link"
+      hidden
+      aria-label="Open Founder Dashboard"
+    >
+      <span class="founder-icon">♛</span>
+
+      <span class="founder-link-text">
+        <strong>Founder Dashboard</strong>
+        <small>Manage and monitor Zenvora</small>
+      </span>
+
+      <span class="founder-arrow">›</span>
+    </a>
+
+    <!-- Sign out -->
+    <button
+      type="button"
+      id="signOutButton"
+      class="btn btn-outline member-only sign-out-btn"
+      hidden
+    >
+      Sign out
+    </button>
+
+  </nav>
+
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <span class="eyebrow">
+        CONNECT. DISCOVER. GROW.
+      </span>
+
+      <h1>
+        Where possibilities<br>
+        become <span>opportunities.</span>
+      </h1>
+
+      <p class="hero-description">
+        A platform where individuals, businesses and organisations
+        connect, share ideas, build communities and discover
+        opportunities that move them forward.
+      </p>
+
+      <div class="hero-actions">
+
+        <a
+          href="register.html"
+          id="heroAction"
+          class="btn btn-primary btn-large"
+        >
+          Create your account <span>→</span>
+        </a>
+
+        <a href="explore.html" class="btn btn-light btn-large">
+          Explore Zenvora
+        </a>
+
+      </div>
+
+      <div class="hero-note">
+        <span class="status-dot"></span>
+        Built for people, businesses and possibilities.
+      </div>
+
+    </div>
+
+    <div class="hero-visual">
+
+      <div class="visual-card visual-main">
+
+        <div class="visual-icon">✦</div>
+
+        <h3>Discover what is possible.</h3>
+
+        <p>
+          Connect with people, ideas and opportunities.
+        </p>
+
+        <div class="visual-line"></div>
+
+        <div class="visual-tags">
+          <span>People</span>
+          <span>Business</span>
+          <span>Ideas</span>
+        </div>
+
+      </div>
+
+      <div class="floating-card floating-one">
+        <span class="floating-icon">◎</span>
+
+        <div>
+          <strong>Connect</strong>
+          <small>Build relationships</small>
+        </div>
+      </div>
+
+      <div class="floating-card floating-two">
+        <span class="floating-icon">↗</span>
+
+        <div>
+          <strong>Discover</strong>
+          <small>Find opportunities</small>
+        </div>
+      </div>
+
+      <div class="visual-circle circle-one"></div>
+      <div class="visual-circle circle-two"></div>
+
+    </div>
+
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="audience-section">
+
+    <div class="section-heading">
+
+      <span class="eyebrow">
+        ONE PLATFORM. MANY POSSIBILITIES.
+      </span>
+
+      <h2>Designed for everyone building something.</h2>
+
+      <p>
+        Whether you are an individual, a business or an organisation,
+        Zenvora gives you a place to connect and grow.
+      </p>
+
+    </div>
+
+    <div class="audience-grid">
+
+      <article class="audience-card">
+        <div class="card-icon blue-icon">♙</div>
+
+        <h3>Individuals</h3>
+
+        <p>
+          Build your profile, share your ideas, connect with people
+          and discover opportunities.
+        </p>
+      </article>
+
+      <article class="audience-card">
+        <div class="card-icon purple-icon">▦</div>
+
+        <h3>Businesses</h3>
+
+        <p>
+          Present your business, build relationships, reach customers
+          and publish opportunities.
+        </p>
+      </article>
+
+      <article class="audience-card">
+        <div class="card-icon green-icon">◇</div>
+
+        <h3>Organisations</h3>
+
+        <p>
+          Create a presence, build communities, connect with people
+          and share initiatives.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="features-section" id="about">
+
+    <div class="section-heading">
+
+      <span class="eyebrow">WHAT YOU CAN DO</span>
+
+      <h2>More than just connecting.</h2>
+
+      <p>
+        Zenvora brings social interaction and opportunity discovery
+        together in one platform.
+      </p>
+
+    </div>
+
+    <div class="features-grid">
+
+      <article class="feature-item">
+        <span class="feature-number">01</span>
+
+        <h3>Share your world</h3>
+
+        <p>
+          Publish updates, share pictures and express your ideas.
+        </p>
+      </article>
+
+      <article class="feature-item">
+        <span class="feature-number">02</span>
+
+        <h3>Discover people</h3>
+
+        <p>
+          Find individuals, businesses and organisations to connect with.
+        </p>
+      </article>
+
+      <article class="feature-item">
+        <span class="feature-number">03</span>
+
+        <h3>Build communities</h3>
+
+        <p>
+          Join conversations and participate in communities.
+        </p>
+      </article>
+
+      <article class="feature-item">
+        <span class="feature-number">04</span>
+
+        <h3>Find opportunities</h3>
+
+        <p>
+          Discover services, customers, resources, partnerships and jobs.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- OPPORTUNITY ENGINE -->
+  <section class="opportunities-section">
+
+    <div class="section-heading">
+
+      <span class="eyebrow">THE OPPORTUNITY ENGINE</span>
+
+      <h2>Discover opportunities in every direction.</h2>
+
+      <p>
+        Explore different ways to connect your skills, ideas,
+        resources and ambitions with real possibilities.
+      </p>
+
+    </div>
+
+    <div class="opportunities-grid">
+
+      <article class="opportunity-card">
+        <span>◈</span>
+        <h3>Services</h3>
+        <p>
+          Discover skills and services offered by people and businesses.
+        </p>
+      </article>
+
+      <article class="opportunity-card">
+        <span>◎</span>
+        <h3>Customers</h3>
+        <p>
+          Connect with people looking for products and services.
+        </p>
+      </article>
+
+      <article class="opportunity-card">
+        <span>▧</span>
+        <h3>Resources</h3>
+        <p>
+          Discover resources that can help you move forward.
+        </p>
+      </article>
+
+      <article class="opportunity-card">
+        <span>⇄</span>
+        <h3>Partnerships</h3>
+        <p>
+          Find people and organisations to build with.
+        </p>
+      </article>
+
+      <article class="opportunity-card">
+        <span>↗</span>
+        <h3>Jobs</h3>
+        <p>
+          Explore employment and professional opportunities.
+        </p>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- POST OPPORTUNITY -->
+  <section
+    class="opportunities-section"
+    id="post-opportunity"
+    hidden
+  >
+
+    <div class="section-heading">
+
+      <span class="eyebrow">MEMBER OPPORTUNITIES</span>
+
+      <h2>Post an opportunity</h2>
+
+      <p>
+        Share a service, customer request, resource,
+        partnership or job opportunity.
+      </p>
+
+    </div>
+
+    <form id="opportunityForm">
+
+      <label for="opportunityTitle">
+        Opportunity title
+      </label>
+
+      <input
+        type="text"
+        id="opportunityTitle"
+        minlength="3"
+        maxlength="120"
+        required
+      >
+
+      <label for="opportunityCategory">
+        Category
+      </label>
+
+      <select id="opportunityCategory" required>
+        <option value="">Select a category</option>
+        <option value="Services">Services</option>
+        <option value="Customers">Customers</option>
+        <option value="Resources">Resources</option>
+        <option value="Partnerships">Partnerships</option>
+        <option value="Jobs">Jobs</option>
+      </select>
+
+      <label for="opportunityLocation">
+        Location (optional)
+      </label>
+
+      <input
+        type="text"
+        id="opportunityLocation"
+        maxlength="120"
+        placeholder="City or general area"
+      >
+
+      <label for="opportunityImage">
+        Opportunity image (optional)
+      </label>
+
+      <input
+        type="file"
+        id="opportunityImage"
+        accept="image/jpeg,image/png,image/webp"
+      >
+
+      <small>JPG, PNG or WebP. Maximum 5 MB.</small>
+
+      <label for="opportunityDescription">
+        Description
+      </label>
+
+      <textarea
+        id="opportunityDescription"
+        minlength="10"
+        maxlength="3000"
+        required
+      ></textarea>
+
+      <button
+        type="submit"
+        name="opportunityStatus"
+        value="draft"
+        class="btn btn-outline"
+      >
+        Save draft
+      </button>
+
+      <button
+        type="submit"
+        name="opportunityStatus"
+        value="published"
+        class="btn btn-primary"
+      >
+        Publish opportunity
+      </button>
+
+      <p
+        id="opportunityMessage"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="opportunity-banner">
+
+    <div>
+
+      <span class="eyebrow">
+        YOUR NEXT POSSIBILITY STARTS HERE
+      </span>
+
+      <h2>Be part of something bigger.</h2>
+
+      <p>
+        Create your account and start building your presence on Zenvora.
+      </p>
+
+    </div>
+
+    <a
+      href="register.html"
+      id="bannerAction"
+      class="btn btn-white btn-large"
+    >
+      Join Zenvora →
+    </a>
+
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <a href="index.html" class="brand footer-brand">
+    <span class="brand-mark">Z</span>
+    <span>ZENVORA</span>
+  </a>
+
+  <p>Where Possibilities Become Opportunities.</p>
+
+  <span class="copyright">
+    © <span id="year"></span> Zenvora. All rights reserved.
+  </span>
+
+</footer>
+
+<!-- Supabase must load before the configuration and app.js -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+<script src="opportunity.js"></script>
+<script src="notifications.js"></script>
+
+<script>
+  window.addEventListener("load", function () {
+    const splash = document.getElementById("zenvoraSplash");
+
+    if (!splash) return;
+
+    setTimeout(function () {
+      splash.classList.add("splash-hidden");
+
+      setTimeout(function () {
+        splash.remove();
+      }, 400);
+
+    }, 900);
+  });
+</script>
+
+</body>
+</html>

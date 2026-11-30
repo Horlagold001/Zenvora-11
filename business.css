@@ -1,0 +1,119 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6fa;
+  color: #142d4e;
+}
+
+.topbar {
+  background: #142d4e;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand,
+.back-link {
+  color: white;
+  text-decoration: none;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 0 16px;
+}
+
+#businessStatus {
+  text-align: center;
+  color: #52657c;
+}
+
+.business-card {
+  background: white;
+  border: 1px solid #dce4ed;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(20, 45, 78, 0.08);
+}
+
+.business-card[hidden] {
+  display: none;
+}
+
+.banner {
+  height: 115px;
+  background: linear-gradient(120deg, #142d4e, #2865a3);
+}
+
+.content {
+  padding: 0 24px 26px;
+  text-align: center;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  margin: -44px auto 12px;
+  border: 4px solid white;
+  border-radius: 18px;
+  background: #dce9f7;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.category {
+  display: inline-block;
+  background: #e8f1fb;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+h1 {
+  font-size: 25px;
+  margin: 12px 0 4px;
+}
+
+.location {
+  color: #64748b;
+}
+
+.about {
+  text-align: left;
+  border-top: 1px solid #e2e8f0;
+  margin: 24px 0;
+  padding-top: 18px;
+}
+
+.about h2 {
+  font-size: 18px;
+}
+
+.about p {
+  color: #475569;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.back-button {
+  display: inline-block;
+  background: #142d4e;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  text-decoration: none;
+}

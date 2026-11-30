@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <title>Sign in — Zenvora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+  <a href="index.html" class="brand auth-brand">
+    <span class="brand-mark">Z</span>
+    <span>ZENVORA</span>
+  </a>
+
+  <main class="auth-container">
+    <div class="auth-card">
+      <a href="index.html" class="back-link">← Back to home</a>
+
+      <span class="eyebrow">WELCOME BACK</span>
+      <h1>Sign in to Zenvora</h1>
+      <p class="auth-description">
+        Your connections and opportunities start here.
+      </p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="you@example.com"
+          autocomplete="email"
+          required
+        >
+
+        <label for="loginPassword">Password</label>
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          required
+        >
+
+        <div class="auth-options">
+          <span></span>
+          <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary auth-submit">
+          Sign in
+        </button>
+
+        <p id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-notice">
+        Use the email address and password you registered with.
+      </div>
+
+      <p class="auth-switch">
+        New to Zenvora? <a href="register.html">Create an account</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

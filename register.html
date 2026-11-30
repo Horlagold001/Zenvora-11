@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <meta name="description" content="Create your Zenvora account and start connecting, sharing and discovering opportunities.">
+  <title>Create Account — Zenvora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-page">
+
+  <a href="index.html" class="brand auth-brand">
+    <span class="brand-mark">Z</span>
+    <span>ZENVORA</span>
+  </a>
+
+  <main class="auth-container register-container">
+    <div class="auth-card register-card">
+
+      <a href="index.html" class="back-link">← Back to home</a>
+
+      <div class="register-heading">
+        <span class="eyebrow">JOIN THE COMMUNITY</span>
+        <h1>Create your Zenvora account</h1>
+        <p class="auth-description">
+          One account. More connections. More possibilities.
+        </p>
+      </div>
+
+      <form id="registerForm" novalidate>
+
+        <div class="form-field">
+          <label for="fullName">Full name</label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            minlength="2"
+            required
+          >
+          <small class="field-error" id="fullNameError"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="username">Username</label>
+          <div class="username-input">
+            <span>@</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="Choose a username"
+              autocomplete="username"
+              minlength="3"
+              maxlength="20"
+              required
+            >
+          </div>
+          <small class="field-hint">
+            Use 3–20 letters, numbers or underscores.
+          </small>
+          <small class="field-error" id="usernameError"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="registerEmail">Email address</label>
+          <input
+            type="email"
+            id="registerEmail"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          >
+          <small class="field-error" id="emailError"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="registerPassword">Password</label>
+          <div class="password-input">
+            <input
+              type="password"
+              id="registerPassword"
+              name="password"
+              placeholder="Create a password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            >
+            <button type="button" class="password-toggle" data-toggle="registerPassword">
+              Show
+            </button>
+          </div>
+
+          <div class="password-strength">
+            <div class="strength-track">
+              <span id="strengthBar"></span>
+            </div>
+            <small id="strengthText">At least 8 characters</small>
+          </div>
+
+          <small class="field-error" id="passwordError"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="confirmPassword">Confirm password</label>
+          <div class="password-input">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Enter your password again"
+              autocomplete="new-password"
+              required
+            >
+            <button type="button" class="password-toggle" data-toggle="confirmPassword">
+              Show
+            </button>
+          </div>
+          <small class="field-error" id="confirmPasswordError"></small>
+        </div>
+
+        <label class="terms-label register-terms">
+  <input type="checkbox" id="agreeTerms" required>
+
+  <span>
+    I agree to Zenvora's
+    <a href="terms.html" target="_blank" rel="noopener">
+      Terms of Service
+    </a>
+    and acknowledge the
+    <a href="privacy.html" target="_blank" rel="noopener">
+      Privacy Policy
+    </a>.
+  </span>
+</label>
+
+<small class="field-error" id="termsError"></small>
+
+<small class="field-error" id="termsError"></small>
+        <button type="submit" class="btn btn-primary auth-submit" id="registerButton">
+          Create my account →
+        </button>
+
+      </form>
+
+      
+
+      <p class="auth-switch">
+        Already have an account?
+        <a href="login.html">Sign in</a>
+      </p>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

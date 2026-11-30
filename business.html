@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142D4E">
+  <title>Business Profile | Zenvora</title>
+  <link rel="stylesheet" href="business.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">ZENVORA</a>
+    <a class="back-link" href="explore.html">Explore</a>
+  </header>
+
+  <main class="container">
+    <p id="businessStatus" role="status">
+      Loading business profile...
+    </p>
+
+    <article id="businessCard" class="business-card" hidden>
+      <div class="banner"></div>
+
+      <div class="content">
+        <div id="businessAvatar" class="avatar">B</div>
+
+        <span id="businessCategory" class="category"></span>
+        <h1 id="businessName"></h1>
+        <p id="businessLocation" class="location"></p>
+
+        <section class="about">
+          <h2>About this business</h2>
+          <p id="businessDescription"></p>
+        </section>
+
+        <a class="back-button" href="explore.html">
+          Back to Explore
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="business.js"></script>
+</body>
+</html>

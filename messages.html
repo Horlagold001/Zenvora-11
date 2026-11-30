@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+  <title>Messages | Zenvora</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      font-family: Arial, sans-serif;
+      color: #142d4e;
+    }
+    .messages-header {
+      background: #142d4e;
+      color: white;
+      padding: 22px 18px;
+    }
+    .messages-header a {
+      color: white;
+      text-decoration: none;
+    }
+    .messages-header h1 {
+      margin: 15px 0 5px;
+      font-size: 25px;
+    }
+    .messages-container {
+      max-width: 650px;
+      margin: auto;
+      padding: 16px;
+    }
+    #conversationList {
+      display: grid;
+      gap: 12px;
+    }
+    .conversation {
+      display: block;
+      background: white;
+      border: 1px solid #dce4ee;
+      border-radius: 14px;
+      padding: 16px;
+      color: #142d4e;
+      text-decoration: none;
+    }
+    .conversation h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+    }
+    .conversation p {
+      margin: 5px 0;
+      overflow-wrap: anywhere;
+    }
+    .preview {
+      color: #52657a;
+    }
+    .unread {
+      display: inline-block;
+      background: #1d4ed8;
+      color: white;
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="messages-header">
+    <a href="index.html">← Back to Home</a>
+    <h1>Messages</h1>
+    <p>Your opportunity conversations</p>
+  </header>
+
+  <main class="messages-container">
+    <div id="conversationList">
+      Loading conversations...
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="messages.js"></script>
+</body>
+</html>
