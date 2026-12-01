@@ -2715,3 +2715,94 @@ button, input, select {
   }
 }
 
+
+/* =====================================
+   ZENVORA MOBILE APP NAVIGATION
+===================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  body {
+    padding-bottom: 82px;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+
+    height: 72px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+
+    background: #FFFFFF;
+    border-top: 1px solid #E8EDF3;
+
+    box-shadow: 0 -5px 20px rgba(20, 45, 78, 0.07);
+  }
+
+  .mobile-nav-item {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    color: #8491A3;
+    text-decoration: none;
+
+    font-size: 23px;
+    transition: color 0.2s ease;
+  }
+
+  .mobile-nav-item small {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1px;
+  }
+
+  .mobile-nav-item.active {
+    color: #142D4E;
+  }
+
+  .mobile-nav-item.active span {
+    font-weight: 800;
+  }
+
+  .mobile-nav-item.mobile-post-button span {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: -17px;
+
+    background: #142D4E;
+    color: #FFFFFF;
+
+    border-radius: 13px;
+    font-size: 27px;
+
+    box-shadow: 0 4px 12px rgba(20, 45, 78, 0.22);
+  }
+
+  .mobile-nav-item.mobile-post-button small {
+    color: #142D4E;
+  }
+
+}
+
