@@ -2565,3 +2565,152 @@ button, input, select {
     transition-duration: .01ms !important;
   }
 }
+
+
+
+/* =====================================
+   ZENVORA MOBILE-FIRST LAYOUT FIX
+===================================== */
+
+@media (max-width: 800px) {
+
+  /* Mobile navigation */
+  .navbar {
+    min-height: 68px;
+    padding: 0 5%;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: 0;
+    background: transparent;
+    color: var(--navy);
+    font-size: 25px;
+    cursor: pointer;
+  }
+
+  .nav-actions {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    width: 100%;
+    padding: 20px 6% 25px;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 12px 25px rgba(20,45,78,.08);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 5px 0;
+  }
+
+  .nav-links .btn {
+    justify-content: center;
+  }
+
+  /* Hero layout */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    min-height: auto;
+    padding: 105px 6% 45px;
+  }
+
+  .hero-content {
+    max-width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 8vw, 46px);
+    letter-spacing: -1.5px;
+    line-height: 1.16;
+  }
+
+  .hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 330px;
+    margin-top: 10px;
+  }
+
+  .visual-card {
+    width: min(270px, 82%);
+    padding: 24px;
+  }
+
+  .floating-one {
+    right: 0;
+  }
+
+  .floating-two {
+    left: 0;
+  }
+
+  /* Content grids */
+  .audience-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .explore-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .opportunities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Section spacing */
+  .audience-section,
+  .features-section,
+  .opportunities-section {
+    padding: 55px 6%;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .opportunity-banner {
+    margin: 40px 5%;
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
