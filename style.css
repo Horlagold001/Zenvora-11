@@ -3248,6 +3248,6 @@ button, input, select {
 
 @media (max-width: 650px) {
   .hero {
-    padding-top: 118px !important;
+    padding-top: 108px !important;
   }
 }
