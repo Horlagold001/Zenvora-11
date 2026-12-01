@@ -2806,3 +2806,54 @@ button, input, select {
 
 }
 
+/* ZENVORA MOBILE APP HEADER */
+
+.mobile-header-actions {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  .navbar {
+    height: 68px;
+    min-height: 68px;
+    padding: 0 18px;
+    background: #142D4E;
+    border-bottom: none;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar .brand {
+    color: #FFFFFF;
+  }
+
+  .navbar .brand-mark {
+    background: #FFFFFF;
+    color: #142D4E;
+  }
+
+  .menu-toggle,
+  .navbar .nav-links {
+    display: none !important;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .mobile-pricing-link {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+  }
+
+}
