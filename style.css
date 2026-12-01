@@ -2715,8 +2715,3 @@ button, input, select {
   }
 }
 
-@media (max-width: 800px) {
-  .navbar {
-    background: red !important;
-  }
-}
