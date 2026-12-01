@@ -1,0 +1,21 @@
+
+{
+  "id": "/",
+  "name": "Zenvora",
+  "short_name": "Zenvora",
+  "description": "Where Possibilities Become Opportunities",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#142D4E",
+  "icons": [
+    {
+      "src": "/icons/zenvora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
