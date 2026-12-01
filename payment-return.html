@@ -134,10 +134,7 @@
 
         if (error) throw error;
 
-        const verified =
-          data?.success === true ||
-          data?.verified === true ||
-          data?.activated === true;
+        const verified = data?.success === true;
 
         if (!verified) {
           status.textContent =
@@ -145,9 +142,9 @@
           return;
         }
 
-        status.textContent =
-          "Payment verified. Your subscription verification was successful.";
-
+        status.textContent = data.already_activated
+  ? "This payment was already verified. Your subscription is active."
+  : "Payment verified. Your subscription is now active.";
         sessionStorage.removeItem("zenvora_payment_reference");
 
       } catch (error) {
