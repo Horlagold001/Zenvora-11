@@ -2714,3 +2714,9 @@ button, input, select {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 800px) {
+  .navbar {
+    background: red !important;
+  }
+}
