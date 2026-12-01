@@ -3244,3 +3244,10 @@ button, input, select {
   }
 }
 
+/* FIX: HOME HERO HEADER OVERLAP */
+
+@media (max-width: 650px) {
+  .hero {
+    padding-top: 118px !important;
+  }
+}
