@@ -25,10 +25,19 @@
       <a href="pricing.html" class="active">Pricing</a>
     </nav>
 
-    <div class="pricing-header-actions">
-      <a href="login.html" class="pricing-login">Log in</a>
-      <a href="register.html" class="pricing-signup">Get Started</a>
-    </div>
+  <div class="pricing-header-actions">
+  <a href="login.html" class="pricing-login" id="pricingLogin">
+    Log in
+  </a>
+
+  <a href="register.html" class="pricing-signup" id="pricingGetStarted">
+    Get Started
+  </a>
+
+  <a href="account.html" class="pricing-login" id="pricingAccount" hidden>
+    My Account
+  </a>
+</div> 
   </header>
 
   <main>
@@ -287,39 +296,47 @@
 <script src="supabase-config.js"></script>
 <script src="pricing.js"></script>
 
-
 <script>
 (async function () {
   const section = document.getElementById("pricingSignup");
   const client = window.supabaseClient;
 
-  if (!section || !client) {
-    console.error("Pricing signup: section or Supabase client missing.");
+  const login = document.getElementById("pricingLogin");
+  const signup = document.getElementById("pricingGetStarted");
+  const account = document.getElementById("pricingAccount");
+
+  if (!client) {
+    console.error("Pricing: Supabase client missing.");
     return;
   }
 
   function updateVisibility(session) {
-    section.hidden = Boolean(session);
+    const isLoggedIn = Boolean(session);
+
+    if (login) login.hidden = isLoggedIn;
+    if (signup) signup.hidden = isLoggedIn;
+    if (account) account.hidden = !isLoggedIn;
+
+    if (section) section.hidden = isLoggedIn;
   }
 
   try {
     const { data, error } = await client.auth.getSession();
 
-    if (error) {
-      console.error("Pricing session check failed:", error.message);
-      return;
-    }
+    if (error) throw error;
 
-    updateVisibility(data?.session);
+    updateVisibility(data.session);
 
     client.auth.onAuthStateChange((_event, session) => {
       updateVisibility(session);
     });
+
   } catch (error) {
     console.error("Pricing session check failed:", error);
   }
 })();
 </script>
+
 
 </body>
 </html>
