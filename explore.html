@@ -83,20 +83,26 @@
       aria-live="polite"></div>
   </section>
 
-  
-<section class="explore-signup-cta guest-only" hidden>
-  <div class="explore-signup-content">
-    <h2>Your place on Zenvora is waiting.</h2>
+<div class="nav-actions">
+  <a href="login.html"
+     class="btn btn-outline guest-only"
+     id="exploreLogin">
+    Sign in
+  </a>
 
-    <p>
-      Join the platform to share, connect and discover.
-    </p>
+  <a href="register.html"
+     class="btn btn-primary guest-only"
+     id="exploreGetStarted">
+    Get started
+  </a>
 
-    <a href="register.html" class="explore-signup-button">
-      Get Started →
-    </a>
-  </div>
-</section>
+  <a href="account.html"
+     class="btn btn-primary member-only"
+     id="exploreMyAccount"
+     hidden>
+    My Account
+  </a>
+</div>  
 
 </main>
 
@@ -146,5 +152,39 @@
 <script src="supabase-config.js"></script>
 <script src="explore.js"></script>
 <script src="notifications.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const client = window.supabaseClient;
+
+  if (!client) {
+    console.error("Supabase client not found.");
+    return;
+  }
+
+  const login = document.getElementById("exploreLogin");
+  const getStarted = document.getElementById("exploreGetStarted");
+  const myAccount = document.getElementById("exploreMyAccount");
+
+  function updateNavigation(isLoggedIn) {
+    login.hidden = isLoggedIn;
+    getStarted.hidden = isLoggedIn;
+    myAccount.hidden = !isLoggedIn;
+  }
+
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    console.error("Session check failed:", error.message);
+    return;
+  }
+
+  updateNavigation(!!data.session);
+
+  client.auth.onAuthStateChange((_event, session) => {
+    updateNavigation(!!session);
+  });
+});
+</script>
+  
 </body>
 </html>
