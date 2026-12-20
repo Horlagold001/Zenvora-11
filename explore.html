@@ -9,8 +9,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
-<header class="navbar">
+  <header class="navbar">
   <a href="index.html" class="brand">
     <span class="brand-mark">Z</span>
     <span>ZENVORA</span>
@@ -27,13 +26,31 @@
     <a href="account.html">My Account</a>
     <a href="messages.html">Messages</a>
   </nav>
-  
 
   <div class="nav-actions">
-    <a href="login.html" class="btn btn-outline">Sign in</a>
-    <a href="register.html" class="btn btn-primary">Get started</a>
+    <a href="login.html"
+       class="btn btn-outline"
+       id="exploreLogin">
+      Sign in
+    </a>
+
+    <a href="register.html"
+       class="btn btn-primary"
+       id="exploreGetStarted">
+      Get started
+    </a>
+
+    <a href="account.html"
+       class="btn btn-primary"
+       id="exploreMyAccount"
+       hidden>
+      My Account
+    </a>
   </div>
 </header>
+
+<body>
+
 
 <main class="explore-page">
   <section class="explore-heading">
@@ -85,14 +102,6 @@
 
 
 
-  <a href="account.html"
-     class="btn btn-primary member-only"
-     id="exploreMyAccount"
-     hidden>
-    My Account
-  </a>
-</div>  
-
 </main>
 
 <footer class="footer">
@@ -141,18 +150,19 @@
 <script src="supabase-config.js"></script>
 <script src="explore.js"></script>
 <script src="notifications.js"></script>
+
 <script>
 document.addEventListener("DOMContentLoaded", async () => {
   const client = window.supabaseClient;
 
-  if (!client) {
-    console.error("Supabase client not found.");
-    return;
-  }
-
   const login = document.getElementById("exploreLogin");
   const getStarted = document.getElementById("exploreGetStarted");
   const myAccount = document.getElementById("exploreMyAccount");
+
+  if (!client || !login || !getStarted || !myAccount) {
+    console.error("Explore navigation elements missing.");
+    return;
+  }
 
   function updateNavigation(isLoggedIn) {
     login.hidden = isLoggedIn;
@@ -163,7 +173,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const { data, error } = await client.auth.getSession();
 
   if (error) {
-    console.error("Session check failed:", error.message);
+    console.error(error.message);
     return;
   }
 
@@ -173,7 +183,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     updateNavigation(!!session);
   });
 });
-</script>
-  
+</script>  
 </body>
 </html>
