@@ -3266,3 +3266,25 @@ button, input, select {
   object-fit: contain;
   display: block;
 }
+/* DESKTOP ZENVORA BRAND LOGO FIX */
+@media screen and (min-width: 801px) {
+  .navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .navbar .brand-logo {
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .navbar .brand span {
+    white-space: nowrap;
+  }
+}
