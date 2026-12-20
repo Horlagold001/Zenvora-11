@@ -3250,4 +3250,7 @@ button, input, select {
   .hero {
     padding-top: 108px !important;
   }
+
+  .nav-actions [hidden] {
+  display: none !important;
 }
