@@ -3254,3 +3254,9 @@ button, input, select {
   .nav-actions [hidden] {
   display: none !important;
 }
+/* Hide Explore header account button on mobile */
+@media (max-width: 800px) {
+  .navbar .nav-actions #exploreMyAccount {
+    display: none !important;
+  }
+}
