@@ -3256,7 +3256,7 @@ button, input, select {
 }
 
 @media screen and (max-width: 800px) {
-  header.navbar .nav-actions #exploreMyAccount {
+.navbar .nav-actions #exploreMyAccount {
     display: none !important;
   }
 }
