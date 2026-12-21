@@ -3245,21 +3245,25 @@ button, input, select {
 }
 
 /* FIX: HOME HERO HEADER OVERLAP */
-
 @media (max-width: 650px) {
   .hero {
     padding-top: 108px !important;
   }
+}
 
-  .nav-actions [hidden] {
+/* HIDE ELEMENTS MARKED AS HIDDEN */
+.nav-actions [hidden] {
   display: none !important;
 }
 
+/* HIDE MY ACCOUNT ON MOBILE */
 @media screen and (max-width: 800px) {
-.navbar .nav-actions .nav-bar  #exploreMyAccount {
+  .navbar .nav-actions .nav-bar #exploreMyAccount {
     display: none !important;
   }
 }
+
+/* ZENVORA LOGO */
 .brand-logo {
   width: 48px;
   height: 48px;
