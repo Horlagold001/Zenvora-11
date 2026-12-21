@@ -3308,3 +3308,9 @@ button, input, select {
     color: #FFFFFF !important;
   }
 }
+/* DESKTOP BRAND AND NAVIGATION SPACING */
+@media screen and (min-width: 801px) {
+  .navbar .brand {
+    margin-right: 30px;
+  }
+}
