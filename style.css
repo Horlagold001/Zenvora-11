@@ -3266,18 +3266,21 @@ button, input, select {
   object-fit: contain;
   display: block;
 }
-/* DESKTOP LOGO SIZE FIX */
-@media (min-width: 801px) {
-  .navbar .brand img {
-    width: 45px !important;
-    height: 45px !important;
-    max-width: 45px !important;
-    max-height: 45px !important;
-    object-fit: contain;
-    flex-shrink: 0;
+
+/* FIX ZENVORA LOGO ON DESKTOP */
+@media screen and (min-width: 801px) {
+  .navbar a.brand img.brand-logo {
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    max-height: 48px !important;
+    object-fit: contain !important;
+    flex: 0 0 48px !important;
   }
 
-  .navbar .brand {
+  .navbar a.brand {
     display: flex;
     align-items: center;
     gap: 10px;
