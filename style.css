@@ -3290,3 +3290,15 @@ button, input, select {
     gap: 10px;
   }
 }
+
+/* DESKTOP NAVBAR BRAND COLOR */
+@media screen and (min-width: 801px) {
+  .navbar {
+    background-color: #142D4E !important;
+  }
+
+  .navbar a,
+  .navbar .brand span {
+    color: #FFFFFF;
+  }
+}
