@@ -3302,3 +3302,10 @@ button, input, select {
     color: #FFFFFF;
   }
 }
+/* DESKTOP SIGN OUT TEXT COLOR */
+@media screen and (min-width: 801px) {
+  .navbar .sign-out,
+  .navbar .logout-btn {
+    color: #FFFFFF !important;
+  }
+}
