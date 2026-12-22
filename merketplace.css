@@ -587,3 +587,7 @@
         gap: 9px;
     }
 }
+/* Authentication navigation visibility */
+.marketplace-navbar [hidden] {
+    display: none !important;
+}
