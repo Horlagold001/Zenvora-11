@@ -1,25 +1,35 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-  // Mobile navigation
+  // =========================================
+  // MOBILE NAVIGATION
+  // =========================================
+
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
 
   if (menuToggle && navLinks) {
     menuToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("open");
+      const isOpen = navLinks.classList.toggle("active");
+
       menuToggle.setAttribute("aria-expanded", String(isOpen));
       menuToggle.textContent = isOpen ? "✕" : "☰";
     });
   }
 
-  // Automatic copyright year
+  // =========================================
+  // AUTOMATIC COPYRIGHT YEAR
+  // =========================================
+
   const year = document.getElementById("year");
 
   if (year) {
     year.textContent = new Date().getFullYear();
   }
 
-  // Public Explore category switching
+  // =========================================
+  // PUBLIC EXPLORE CATEGORY SWITCHING
+  // =========================================
+
   const categoryButtons = document.querySelectorAll(
     "#exploreCategories [data-category]"
   );
@@ -31,18 +41,21 @@ document.addEventListener("DOMContentLoaded", function () {
       emptyTitle: "No public profiles yet",
       emptyDescription: "Public profiles will appear here when people join Zenvora."
     },
+
     businesses: {
       title: "Explore businesses",
       description: "Discover businesses and what they offer.",
       emptyTitle: "No public businesses yet",
       emptyDescription: "Public business profiles will appear here when businesses join Zenvora."
     },
+
     communities: {
       title: "Explore communities",
       description: "Find communities and shared interests.",
       emptyTitle: "No public communities yet",
       emptyDescription: "Public community previews will appear here when communities are created."
     },
+
     opportunities: {
       title: "Explore opportunities",
       description: "Discover services, customers, resources, partnerships and jobs.",
@@ -54,6 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
   categoryButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       const content = categoryContent[button.dataset.category];
+
       if (!content) return;
 
       categoryButtons.forEach(function (item) {
@@ -73,12 +87,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
       Object.keys(fields).forEach(function (id) {
         const element = document.getElementById(id);
-        if (element) element.textContent = fields[id];
+
+        if (element) {
+          element.textContent = fields[id];
+        }
       });
     });
   });
 
-  // Zenvora login with Supabase Auth
+  // =========================================
+  // ZENVORA LOGIN WITH SUPABASE AUTH
+  // =========================================
+
   const loginForm = document.getElementById("loginForm");
 
   if (loginForm) {
@@ -90,7 +110,9 @@ document.addEventListener("DOMContentLoaded", function () {
     loginForm.addEventListener("submit", async function (event) {
       event.preventDefault();
 
-      if (loginStatus) loginStatus.textContent = "";
+      if (loginStatus) {
+        loginStatus.textContent = "";
+      }
 
       const client = window.supabaseClient;
 
@@ -99,6 +121,7 @@ document.addEventListener("DOMContentLoaded", function () {
           loginStatus.textContent =
             "Supabase is not connected. Check the script paths.";
         }
+
         return;
       }
 
@@ -137,19 +160,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Password visibility controls
+  // =========================================
+  // PASSWORD VISIBILITY CONTROLS
+  // =========================================
+
   document.querySelectorAll(".password-toggle").forEach(function (button) {
     button.addEventListener("click", function () {
       const target = document.getElementById(button.dataset.toggle);
+
       if (!target) return;
 
       const showing = target.type === "text";
+
       target.type = showing ? "password" : "text";
       button.textContent = showing ? "Show" : "Hide";
     });
   });
 
-  // Zenvora registration
+  // =========================================
+  // ZENVORA REGISTRATION
+  // =========================================
+
   const registerForm = document.getElementById("registerForm");
 
   if (registerForm) {
@@ -164,7 +195,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function showError(id, message) {
       const element = document.getElementById(id);
-      if (element) element.textContent = message;
+
+      if (element) {
+        element.textContent = message;
+      }
     }
 
     function clearErrors() {
@@ -178,13 +212,21 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function setError(input, errorId, message) {
-      if (input) input.classList.add("invalid");
+      if (input) {
+        input.classList.add("invalid");
+      }
+
       showError(errorId, message);
     }
 
     function resetStrength() {
-      if (strengthBar) strengthBar.style.width = "0%";
-      if (strengthText) strengthText.textContent = "At least 8 characters";
+      if (strengthBar) {
+        strengthBar.style.width = "0%";
+      }
+
+      if (strengthText) {
+        strengthText.textContent = "At least 8 characters";
+      }
     }
 
     const requiredFields = [
@@ -196,7 +238,10 @@ document.addEventListener("DOMContentLoaded", function () {
       agreeTerms
     ];
 
-    if (requiredFields.some(function (field) { return !field; })) {
+    if (requiredFields.some(function (field) {
+      return !field;
+    })) {
+
       console.error("Registration form is missing a required field.");
 
       registerForm.addEventListener("submit", function (event) {
@@ -205,6 +250,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
     } else {
+
       [
         [fullName, "fullNameError"],
         [username, "usernameError"],
@@ -212,15 +258,19 @@ document.addEventListener("DOMContentLoaded", function () {
         [password, "passwordError"],
         [confirmPassword, "confirmPasswordError"]
       ].forEach(function (pair) {
+
         pair[0].addEventListener("input", function () {
           pair[0].classList.remove("invalid");
           showError(pair[1], "");
         });
+
       });
 
       agreeTerms.addEventListener("change", function () {
         showError("termsError", "");
       });
+
+      // Password strength checker
 
       password.addEventListener("input", function () {
         const value = password.value;
@@ -253,15 +303,24 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
+      // Registration submission
+
       registerForm.addEventListener("submit", async function (event) {
         event.preventDefault();
+
         clearErrors();
 
         let valid = true;
+
         const usernameValue = username.value.trim().toLowerCase();
 
         if (fullName.value.trim().length < 2) {
-          setError(fullName, "fullNameError", "Enter your full name.");
+          setError(
+            fullName,
+            "fullNameError",
+            "Enter your full name."
+          );
+
           valid = false;
         }
 
@@ -271,11 +330,17 @@ document.addEventListener("DOMContentLoaded", function () {
             "usernameError",
             "Use 3–20 letters, numbers or underscores."
           );
+
           valid = false;
         }
 
         if (!email.validity.valid || !email.value.trim()) {
-          setError(email, "emailError", "Enter a valid email address.");
+          setError(
+            email,
+            "emailError",
+            "Enter a valid email address."
+          );
+
           valid = false;
         }
 
@@ -285,21 +350,29 @@ document.addEventListener("DOMContentLoaded", function () {
             "passwordError",
             "Password must contain at least 8 characters."
           );
+
           valid = false;
         }
 
-        if (!confirmPassword.value ||
-            confirmPassword.value !== password.value) {
+        if (
+          !confirmPassword.value ||
+          confirmPassword.value !== password.value
+        ) {
           setError(
             confirmPassword,
             "confirmPasswordError",
             "Passwords do not match."
           );
+
           valid = false;
         }
 
         if (!agreeTerms.checked) {
-          showError("termsError", "You must agree before continuing.");
+          showError(
+            "termsError",
+            "You must agree before continuing."
+          );
+
           valid = false;
         }
 
@@ -316,12 +389,15 @@ document.addEventListener("DOMContentLoaded", function () {
           'button[type="submit"], input[type="submit"]'
         );
 
-        if (submitButton) submitButton.disabled = true;
+        if (submitButton) {
+          submitButton.disabled = true;
+        }
 
         try {
           const { data, error } = await client.auth.signUp({
             email: email.value.trim(),
             password: password.value,
+
             options: {
               data: {
                 full_name: fullName.value.trim(),
@@ -346,56 +422,88 @@ document.addEventListener("DOMContentLoaded", function () {
           registerForm.querySelectorAll(".password-toggle").forEach(
             function (button) {
               const target = document.getElementById(button.dataset.toggle);
-              if (target) target.type = "password";
+
+              if (target) {
+                target.type = "password";
+              }
+
               button.textContent = "Show";
             }
           );
 
         } catch (error) {
           console.error("Registration error:", error);
-          alert("Registration failed: " + (error.message || "Please try again."));
+
+          alert(
+            "Registration failed: " +
+            (error.message || "Please try again.")
+          );
 
         } finally {
-          if (submitButton) submitButton.disabled = false;
+          if (submitButton) {
+            submitButton.disabled = false;
+          }
         }
       });
     }
   }
 
-  // Password recovery placeholder
+  // =========================================
+  // PASSWORD RECOVERY PLACEHOLDER
+  // =========================================
+
   const forgotLink = document.getElementById("forgotLink");
 
   if (forgotLink) {
     forgotLink.addEventListener("click", function (event) {
       event.preventDefault();
+
       alert("Password recovery is not connected yet.");
     });
   }
 
-  // Homepage session and sign-out controls
+  // =========================================
+  // HOMEPAGE SESSION AND NAVIGATION CONTROLS
+  // =========================================
+
   const memberControls = document.querySelectorAll(".member-only");
+  const guestControls = document.querySelectorAll(".guest-only");
 
-  if (memberControls.length) {
-    const client = window.supabaseClient;
+  // Hide all member controls immediately.
+  // They will only appear after Supabase confirms a session.
 
-    if (client && client.auth) {
-      async function updateHomepageSession() {
+  memberControls.forEach(function (item) {
+    item.hidden = true;
+  });
+
+  const client = window.supabaseClient;
+
+  if (client && client.auth) {
+
+    async function updateHomepageSession() {
+
+      try {
         const { data, error } = await client.auth.getSession();
 
         if (error) {
-          console.error("Session check failed:", error.message);
-          return;
+          throw error;
         }
 
         const user = data.session ? data.session.user : null;
 
-        document.querySelectorAll(".guest-only").forEach(function (item) {
+        // Guest navigation
+
+        guestControls.forEach(function (item) {
           item.hidden = Boolean(user);
         });
+
+        // Member navigation
 
         memberControls.forEach(function (item) {
           item.hidden = !user;
         });
+
+        // Founder links remain hidden until founder verification
 
         const founderLinks = [
           document.getElementById("founderDashboardLink"),
@@ -406,7 +514,11 @@ document.addEventListener("DOMContentLoaded", function () {
           link.hidden = true;
         });
 
+        // Logged-out users stop here
+
         if (!user) return;
+
+        // Display member name
 
         const name =
           user.user_metadata?.full_name ||
@@ -415,6 +527,8 @@ document.addEventListener("DOMContentLoaded", function () {
         document.querySelectorAll(".member-name").forEach(function (item) {
           item.textContent = name;
         });
+
+        // Update homepage actions when available
 
         const heroAction = document.getElementById("heroAction");
         const bannerAction = document.getElementById("bannerAction");
@@ -429,12 +543,18 @@ document.addEventListener("DOMContentLoaded", function () {
           bannerAction.href = "explore.html";
         }
 
+        // Verify founder status through Supabase
+
         try {
           const { data: isFounder, error: founderError } =
             await client.rpc("is_platform_founder");
 
           if (founderError) {
-            console.error("Founder verification failed:", founderError.message);
+            console.error(
+              "Founder verification failed:",
+              founderError.message
+            );
+
             return;
           }
 
@@ -447,19 +567,70 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
           console.error("Founder verification error:", error);
         }
-      }
 
-      updateHomepageSession();
+      } catch (error) {
+        console.error(
+          "Homepage session check failed:",
+          error.message
+        );
 
-      const signOutButton = document.getElementById("signOutButton");
+        // Fail safely: hide member controls if session cannot be verified
 
-      if (signOutButton) {
-        signOutButton.addEventListener("click", async function () {
-          await client.auth.signOut();
-          window.location.href = "index.html";
+        memberControls.forEach(function (item) {
+          item.hidden = true;
+        });
+
+        guestControls.forEach(function (item) {
+          item.hidden = false;
         });
       }
     }
+
+    // Check current login session
+
+    updateHomepageSession();
+
+    // Listen for login and logout changes
+
+    client.auth.onAuthStateChange(function () {
+      setTimeout(function () {
+        updateHomepageSession();
+      }, 0);
+    });
+
+    // Sign out
+
+    const signOutButton = document.getElementById("signOutButton");
+
+    if (signOutButton) {
+      signOutButton.addEventListener("click", async function () {
+
+        signOutButton.disabled = true;
+
+        const { error } = await client.auth.signOut();
+
+        if (error) {
+          console.error("Sign out failed:", error.message);
+          signOutButton.disabled = false;
+          alert("Unable to sign out. Please try again.");
+          return;
+        }
+
+        window.location.href = "index.html";
+      });
+    }
+
+  } else {
+
+    // Supabase unavailable: never display member controls
+
+    memberControls.forEach(function (item) {
+      item.hidden = true;
+    });
+
+    guestControls.forEach(function (item) {
+      item.hidden = false;
+    });
   }
 
 });
