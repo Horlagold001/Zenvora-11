@@ -1,0 +1,589 @@
+/* =========================================
+   ZENVORA MARKETPLACE
+   Desktop + Mobile Responsive Styles
+   ========================================= */
+
+.marketplace-container {
+    width: min(1160px, 92%);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.marketplace-navbar {
+    position: relative;
+    z-index: 100;
+}
+
+.marketplace-navbar .brand {
+    text-decoration: none;
+}
+
+.marketplace-navbar .menu-toggle {
+    cursor: pointer;
+}
+
+/* HERO */
+
+.marketplace-hero {
+    background: linear-gradient(135deg, #f4f7fb 0%, #eaf2ff 100%);
+    padding: 85px 0;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #3978d5;
+    background: #e2edff;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    color: #142d4e;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin: 0 0 22px;
+}
+
+.hero-content h1 span {
+    color: #3978d5;
+}
+
+.hero-description {
+    color: #64748b;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 28px;
+}
+
+.marketplace-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    padding: 8px;
+    border: 1px solid #e1e8f0;
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(20, 45, 78, 0.08);
+    max-width: 570px;
+}
+
+.marketplace-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 13px;
+    font-size: 15px;
+    background: transparent;
+}
+
+.marketplace-search button {
+    border: none;
+    background: #3978d5;
+    color: white;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.marketplace-search button:hover {
+    background: #285fae;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.hero-note {
+    color: #8492a6;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+
+.hero-visual-card {
+    width: 100%;
+    max-width: 390px;
+    background: white;
+    padding: 32px;
+    border-radius: 22px;
+    box-shadow: 0 25px 70px rgba(20, 45, 78, 0.12);
+    border: 1px solid #edf1f7;
+}
+
+.visual-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    background: #e8f0ff;
+    border-radius: 16px;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.hero-visual-card h3 {
+    color: #142d4e;
+    font-size: 22px;
+    margin: 0 0 10px;
+}
+
+.hero-visual-card p {
+    color: #718096;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* GENERAL SECTIONS */
+
+.marketplace-section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 42px;
+}
+
+.section-heading h2 {
+    color: #142d4e;
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 0 0 13px;
+}
+
+.section-heading p {
+    color: #718096;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.section-background {
+    background: #f4f7fb;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 25px 20px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    border-color: #3978d5;
+    box-shadow: 0 12px 30px rgba(20, 45, 78, 0.08);
+}
+
+.category-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #edf3ff;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.category-card h3 {
+    color: #142d4e;
+    font-size: 16px;
+    margin: 0 0 8px;
+}
+
+.category-card p {
+    color: #8492a6;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ACCOUNT TYPES */
+
+.role-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.role-card {
+    background: white;
+    border: 1px solid #e5ebf3;
+    border-radius: 17px;
+    padding: 30px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(20, 45, 78, 0.09);
+    border-color: #3978d5;
+}
+
+.role-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #eaf1ff;
+    border-radius: 15px;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.role-card h3 {
+    color: #142d4e;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.role-card p {
+    color: #718096;
+    line-height: 1.7;
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+.role-card .role-link {
+    color: #3978d5;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* MARKETPLACE FEATURES */
+
+.marketplace-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.marketplace-feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid #e8edf4;
+}
+
+.marketplace-feature-card h3 {
+    color: #142d4e;
+    font-size: 19px;
+    margin: 0 0 12px;
+}
+
+.marketplace-feature-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    padding: 25px;
+    background: white;
+    border-radius: 15px;
+    border: 1px solid #e8edf4;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    background: #3978d5;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.step-card h3 {
+    color: #142d4e;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.step-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* CTA */
+
+.marketplace-cta {
+    background: #142d4e;
+    color: white;
+    padding: 65px 25px;
+    text-align: center;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+
+.marketplace-cta h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin: 0 0 15px;
+}
+
+.marketplace-cta p {
+    color: #d0dced;
+    max-width: 580px;
+    line-height: 1.7;
+    margin: 0 auto 25px;
+}
+
+/* FOOTER */
+
+.marketplace-footer {
+    margin-top: 65px;
+}
+
+.marketplace-footer .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* MOBILE NAVIGATION */
+
+.mobile-bottom-nav {
+    display: none;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .hero-grid {
+        gap: 30px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .role-grid,
+    .marketplace-feature-grid,
+    .steps-grid {
+        gap: 15px;
+    }
+
+    .role-card,
+    .marketplace-feature-card,
+    .step-card {
+        padding: 22px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .marketplace-hero {
+        padding: 55px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 15px;
+    }
+
+    .marketplace-search {
+        width: 100%;
+    }
+
+    .marketplace-search input {
+        padding: 11px 8px;
+        font-size: 13px;
+    }
+
+    .marketplace-search button {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: auto;
+    }
+
+    .hero-visual-card {
+        max-width: 100%;
+    }
+
+    .marketplace-section {
+        padding: 55px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 18px 14px;
+    }
+
+    .category-card h3 {
+        font-size: 14px;
+    }
+
+    .category-card p {
+        font-size: 12px;
+    }
+
+    .role-grid,
+    .marketplace-feature-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card,
+    .marketplace-feature-card,
+    .step-card {
+        padding: 23px;
+    }
+
+    .marketplace-cta {
+        padding: 45px 20px;
+        border-radius: 15px;
+    }
+
+    /* Mobile dropdown menu */
+    .marketplace-navbar .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        background: white;
+        padding: 18px 5%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        box-shadow: 0 12px 25px rgba(20, 45, 78, 0.1);
+    }
+
+    .marketplace-navbar .nav-links.active {
+        display: flex;
+    }
+
+    .marketplace-navbar .menu-toggle {
+        display: block;
+    }
+
+    /* Bottom navigation */
+    .mobile-bottom-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
+        background: white;
+        border-top: 1px solid #e5eaf1;
+        justify-content: space-around;
+        padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+    }
+
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: #718096;
+        text-decoration: none;
+        font-size: 11px;
+    }
+
+    body {
+        padding-bottom: 75px;
+    }
+
+    .marketplace-footer {
+        margin-bottom: 15px;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .marketplace-search button {
+        padding: 11px 10px;
+    }
+
+    .category-grid {
+        gap: 9px;
+    }
+}
