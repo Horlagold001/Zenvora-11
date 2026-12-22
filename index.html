@@ -617,43 +617,7 @@
 <script src="notifications.js"></script>
 <script src="/pwa.js"></script>
 
-<script>
-  const menuToggle = document.getElementById("menuToggle");
-  const navLinks = document.getElementById("navLinks");
 
-  if (menuToggle && navLinks) {
-    menuToggle.addEventListener("click", function () {
-      const isOpen = navLinks.classList.toggle("active");
-
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.textContent = isOpen ? "✕" : "☰";
-    });
-  }
-
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
-
-  const marketplaceSearch =
-    document.getElementById("marketplaceSearch");
-
-  if (marketplaceSearch) {
-    marketplaceSearch.addEventListener("submit", function (event) {
-      event.preventDefault();
-
-      const query = marketplaceSearch
-        .querySelector("input")
-        .value.trim();
-
-      if (query) {
-        window.location.href =
-          "explore.html?q=" + encodeURIComponent(query);
-      }
-    });
-  }
-</script>
 
 </body>
 </html>
